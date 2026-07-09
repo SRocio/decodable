@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  /* Vibrant candy palette */
+  --color-coral: #FF5E7A;
+  --color-coral-dark: #F03E61;
+  --color-sky: #15CDC0;
+  --color-sky-dark: #0FB4A8;
+  --color-sunny: #FFC93C;
+  --color-sunny-dark: #F5B400;
+  --color-grape: #9B5DE5;
+  --color-grape-dark: #7E3FD0;
+  --color-ocean: #3B82F6;
+  --color-ocean-dark: #2D6FE0;
+  --color-mint: #2BD576;
+  --color-mint-dark: #1FBE63;
+  --color-blush: #FF8FA8;
+  --color-tangerine: #FF9F45;
+
+  /* Light surfaces + ink text */
+  --color-ink: #2B2350;
+  --color-ink-soft: #6B6589;
+  --color-cream: #FFF7EE;
+  --color-paper: #FFFFFF;
+
+  /* Back-compat aliases (older class names map to the light theme) */
+  --color-slate-bg: #FFF7EE;
+  --color-slate-card: #FFFFFF;
+  --color-slate-surface: #F3EFFB;
+
+  --font-display: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Playful multi-colour squiggle wallpaper */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-color: #FFF7EE;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M20 40 q15 -20 30 0 t30 0' stroke='%23FF5E7A' opacity='0.18'/%3E%3Cpath d='M150 30 q15 -20 30 0 t30 0' stroke='%2315CDC0' opacity='0.18'/%3E%3Ccircle cx='200' cy='120' r='8' stroke='%239B5DE5' opacity='0.16'/%3E%3Cpath d='M30 150 q15 -20 30 0 t30 0' stroke='%23FFC93C' opacity='0.2'/%3E%3Cpath d='M160 170 q15 -20 30 0 t30 0' stroke='%232BD576' opacity='0.18'/%3E%3Ccircle cx='60' cy='210' r='7' stroke='%23FF9F45' opacity='0.16'/%3E%3Cpath d='M120 95 l8 8 M128 95 l-8 8' stroke='%233B82F6' opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background: rgba(155, 93, 229, 0.25);
+}
+
+/* Fredoka tops out at 700 — make the fat weights map cleanly */
+.font-900, .font-800 { font-weight: 700 !important; }
+
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(20px, -30px) scale(1.1); }
+  50% { transform: translate(-10px, 20px) scale(0.95); }
+  75% { transform: translate(15px, 10px) scale(1.05); }
+}
+.animate-blob { animation: blob 14s ease-in-out infinite; }
+.animate-blob-delay { animation: blob 14s ease-in-out infinite 4s; }
+.animate-blob-delay-2 { animation: blob 14s ease-in-out infinite 8s; }
+
+@keyframes float-wiggle {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+.animate-wiggle { animation: float-wiggle 6s ease-in-out infinite; }
