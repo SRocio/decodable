@@ -1,16 +1,20 @@
-# React + Vite
+# Decodable
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interactive phonics practice for early and struggling readers, built for my one-on-one Orton-Gillingham literacy sessions and used with students every week.
 
-Currently, two official plugins are available:
+**Live app:** https://decodable-og.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Why I built it
 
-## React Compiler
+Structured-literacy students need a lot of practice at exactly their level, and most reading apps either skip around or stay too easy. I wanted drills that follow the Orton-Gillingham scope and sequence, so each student practices only the patterns they've been taught.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What it does
 
-## Expanding the ESLint configuration
+- Activities across five skill areas: phonemic awareness, phonics and decoding, spelling, fluency, and morphology
+- Drills include blending, syllable clapping and segmenting, syllable types, nonsense words, dictation, timed reading, morpheme sorting, word building, and error analysis
+- Student profiles set to each child's place in the scope and sequence, so word lists stay at their level
+- Profiles are stored only in the browser on the device being used; no student data leaves it
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Built with
+
+React, Vite, and Tailwind CSS, deployed on Vercel. Built with Claude Code.
